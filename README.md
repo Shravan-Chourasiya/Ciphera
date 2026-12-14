@@ -265,6 +265,10 @@ See [RECOVERY_STRATEGY.md](docs/RECOVERY_STRATEGY.md) for complete recovery guid
    cp .env.example .env.development.local
    ```
    
+   See [Firebase Project Setup](FIREBASE_SETUP.md) for step-by-step instructions
+   to create a Firebase project and obtain all required client and server
+   environment variables.
+
    Add your Firebase credentials:
    ```
    NEXT_PUBLIC_FIREBASE_API_KEY=your_key
