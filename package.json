@@ -7,10 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "build:extension": "cd extension && npm run build",
-    "package:extension": "cd extension && npm run package",
-    "release": "npm run build:extension && npm run package:extension"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

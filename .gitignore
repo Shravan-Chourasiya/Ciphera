@@ -26,11 +26,9 @@ build/
 out/
 *.tgz
 *.zip
-release/
 
 # Dependencies
 node_modules/
-pnpm-lock.yaml
 yarn.lock
 
 # OS files
@@ -43,4 +41,3 @@ Thumbs.db
 *.log
 npm-debug.log*
 yarn-debug.log*
-.github/workflows/

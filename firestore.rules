@@ -65,7 +65,7 @@ service cloud.firestore {
       return !request.resource.data.keys().hasAny(['emailIdentityId'])
              || (request.resource.data.emailIdentityId is string
                  && request.resource.data.emailIdentityId.size() <= 128
-                 && exists(/databases/$(database)/documents/users/$(userId)/emailIdentities/$(request.resource.data.emailIdentityId));
+                 && exists(/databases/$(database)/documents/users/$(userId)/emailIdentities/$(request.resource.data.emailIdentityId)));
     }
 
     match /users/{userId}/passwords/{docId} {

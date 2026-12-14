@@ -235,15 +235,13 @@ This is a **security feature**, not a limitation. If your master password is los
 
 **Recommendation**: Export encrypted backups monthly to secure storage.
 
-See [RECOVERY_STRATEGY.md](docs/RECOVERY_STRATEGY.md) for complete recovery guidelines.
-
 ---
 
 ## Local Development
 
 ### Prerequisites
 
-- Node.js 18+ and pnpm
+- Node.js 18+ and npm
 - Firebase project (for local development)
 - Google OAuth credentials (for local testing)
 
@@ -257,7 +255,7 @@ See [RECOVERY_STRATEGY.md](docs/RECOVERY_STRATEGY.md) for complete recovery guid
 
 2. **Install dependencies**
    ```bash
-   pnpm install
+   npm install
    ```
 
 3. **Set up environment variables**
@@ -281,35 +279,35 @@ See [RECOVERY_STRATEGY.md](docs/RECOVERY_STRATEGY.md) for complete recovery guid
 
 4. **Run the development server**
    ```bash
-   pnpm dev
+   npm run dev
    ```
    
    Open http://localhost:3000
 
 5. **Build for production**
    ```bash
-   pnpm build
-   pnpm start
+   npm run build
+   npm start
    ```
 
 ### Development Workflow
 
-- `pnpm dev` - Start development server with hot reload
-- `pnpm build` - Build optimized production bundle
-- `pnpm lint` - Run ESLint checks
-- `pnpm start` - Start production server
+- `npm run dev` - Start development server with hot reload
+- `npm run build` - Build optimized production bundle
+- `npm run lint` - Run ESLint checks
+- `npm start` - Start production server
 
 ---
 
 ## Project Structure
 
 ```
-vaultly-password-manager/
+Ciphera/
 ├── app/                          # Next.js app directory
 │   ├── (app)/                   # Protected routes
 │   │   ├── dashboard/           # Main vault dashboard
 │   │   ├── settings/            # User settings
-│   │   └── security/            # Security dashboard
+│   │   └── generator/           # Password and PIN generator
 │   ├── api/v2/                  # API endpoints
 │   │   ├── auth/               # Authentication endpoints
 │   │   ├── vault/              # Vault CRUD endpoints
@@ -330,15 +328,9 @@ vaultly-password-manager/
 │   ├── types/                 # TypeScript type definitions
 │   └── utils/                 # Helper utilities
 │
-├── docs/                       # Documentation
-│   ├── PHASE_1_SECURITY.md    # Security foundation details
-│   ├── RECOVERY_STRATEGY.md   # Master password recovery strategy
-│   └── README.md              # This file
-│
 ├── public/                     # Static assets
-├── tailwind.config.ts         # Tailwind configuration
 ├── tsconfig.json              # TypeScript configuration
-├── next.config.js             # Next.js configuration
+├── next.config.mjs            # Next.js configuration
 └── package.json               # Dependencies
 ```
 
@@ -378,7 +370,7 @@ If you'd like to build on this, please fork and maintain your own version.
 
 ## Support
 
-- 📖 [Documentation](docs/)
+- 📖 [Firebase setup](FIREBASE_SETUP.md)
 - 🐛 [GitHub Issues](https://github.com/TaiyoYozakura/v0-password-manager-app/issues)
 - 📧 Email: support@vaultly.app
 
@@ -400,128 +392,50 @@ Built with:
 
 ---
 
-## Repository Structure (Monorepo)
+## Repository Structure
 
 ```
-Vaultly/
-├── web/                         # Next.js Web Application (Next.js 16)
-│   ├── app/                     # App Router pages and API routes
-│   ├── components/              # React components (UI + features)
-│   ├── public/                  # Static assets
-│   └── styles/                  # Global CSS and Tailwind config
-│
-├── extension/                   # Browser Extension (Manifest V3)
-│   ├── manifest.json
-│   ├── background/              # Service worker
-│   ├── content/                 # Content scripts
-│   ├── popup/                   # Extension popup UI
-│   └── icons/                   # Extension icons
-│
-├── mobileapp/                   # Future Mobile App (React Native)
-│   └── (Placeholder for v3)
-│
-├── shared/                      # Shared Business Logic
-│   ├── crypto/                  # Encryption/Decryption
-│   ├── firebase/                # Database & Auth
-│   ├── api/                     # API clients
-│   ├── stores/                  # Zustand stores
-│   ├── types/                   # TypeScript types
-│   └── utils/                   # Utilities
-│
-├── scripts/                     # Build & Release Scripts
-│   ├── build-extension.js       # Build extension to dist/
-│   └── package-extension.js     # Create ZIP & TAR.GZ
-│
-├── .github/
-│   └── workflows/
-│       └── release.yml          # Automated GitHub Releases
-│
-├── release/                     # Release Artifacts (Git ignored)
-│   ├── Vaultly-Extension-v2.0.0.zip
-│   └── Vaultly-Extension-v2.0.0.tar.gz
-│
-├── docs/                        # Documentation
-├── pnpm-workspace.yaml          # Workspace configuration
-└── package.json                 # Root package.json
+Ciphera/
+├── app/                         # Next.js App Router pages and API routes
+├── components/                  # React components
+├── hooks/                       # React hooks
+├── lib/                         # Application logic, Firebase, and APIs
+├── public/                      # Static assets
+├── styles/                      # Global styles
+├── package.json
+├── package-lock.json
+└── next.config.mjs
 ```
 
 ---
 
-## Build & Release Commands
+## Development and Build
 
-### Development
 ```bash
-# Web app development
-pnpm dev
-
-# Build for production
-pnpm build
-
-# Start production server
-pnpm start
+npm install
+npm run dev
+npm run build
+npm start
 ```
-
-### Extension Packaging
-```bash
-# Build extension
-node scripts/build-extension.js
-
-# Package ZIP and TAR.GZ
-node scripts/package-extension.js
-
-# Full release pipeline
-npm run release
-```
-
-### GitHub Releases (Automated)
-Push a version tag to trigger automatic release:
-```bash
-git tag v2.1.0
-git push origin v2.1.0
-```
-
-This automatically:
-1. Builds the extension
-2. Creates ZIP and TAR.GZ packages
-3. Uploads to GitHub Releases as assets
 
 ---
 
 ## Deployment
 
-### Web Application
-Deploy to Vercel:
-```bash
-vercel deploy
-```
-
-### Browser Extension
-1. Build: `node scripts/build-extension.js`
-2. Package: `node scripts/package-extension.js`
-3. Upload to Chrome Web Store/Edge Add-ons
+The Next.js application can be deployed to Vercel by importing this repository.
+Configure the Firebase environment variables described in
+[Firebase Project Setup](FIREBASE_SETUP.md) in the Vercel project settings.
 
 ---
 
 ## Development Workflow
 
-### 1. Development
+### Development
 ```bash
-pnpm dev                    # Start web app
-node scripts/build-extension.js  # Build extension
+npm run dev
 ```
 
-### 2. Testing
-- Web: `http://localhost:3000`
-- Extension: Load `extension/dist/` via "Load unpacked"
-
-### 3. Release
-```bash
-# Update version in package.json
-git add .
-git commit -m "v2: release(core): version bump to 2.1.0"
-git tag v2.1.0
-git push origin main v2.1.0    # GitHub Actions handles the rest
-```
+The development server is available at `http://localhost:3000`.
 
 ---
 
@@ -530,7 +444,6 @@ git push origin main v2.1.0    # GitHub Actions handles the rest
 All sensitive files are protected by `.gitignore`:
 - `.env*` - Environment variables (never committed)
 - `firebase-adminsdk*.json` - Service account keys
-- `release/` - Build artifacts
 
 **Important**: Never commit `.env` files or Firebase credentials.
 
@@ -539,10 +452,10 @@ All sensitive files are protected by `.gitignore`:
 ## FAQ
 
 **Q: How do I add a new dependency?**
-A: Install in root: `pnpm add package-name`
+A: Install in the root: `npm install package-name`
 
 **Q: Can I use the extension separately?**
-A: Yes. After building (`npm run build:extension`), extract `release/Vaultly-Extension-vX.X.X.zip` and load in your browser.
+A: This repository does not include the browser extension source or its build pipeline. Use a published extension release if available.
 
 **Q: How do I contribute?**
 A: Fork the repo, create a feature branch, and submit a PR following the v2 commit convention.
